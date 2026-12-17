@@ -28,6 +28,8 @@ import {
   BolasDeNatal,
   FaixaNatal,
   FelizNatal,
+  Festao,
+  Laco,
   LuzesFoto,
   Neve,
   PiscaPisca,
@@ -230,8 +232,7 @@ const testimonials = [
   },
 ];
 
-// `pendente`: resposta que ainda precisa ser confirmada pela Thaís antes de ir ao ar.
-const faqs: { question: string; answer: ReactNode; pendente?: boolean }[] = [
+const faqs: { question: string; answer: ReactNode }[] = [
   {
     question: "Como funcionam as aulas individuais?",
     answer:
@@ -272,14 +273,7 @@ const faqs: { question: string; answer: ReactNode; pendente?: boolean }[] = [
   {
     question: "Como funciona o pagamento?",
     answer:
-      "[A CONFIRMAR] Formas de pagamento, data de vencimento e se o valor é mensal.",
-    pendente: true,
-  },
-  {
-    question: "Qual é a política de cancelamento e reposição?",
-    answer:
-      "[A CONFIRMAR] Com quanto tempo de antecedência dá para remarcar, como funciona a reposição e como cancelar o plano.",
-    pendente: true,
+      "O pagamento é mensal, por Pix, com vencimento todo dia 15.",
   },
   {
     question: "Como faço para começar?",
@@ -787,6 +781,7 @@ export default function Home() {
           id="planos"
           className="relative scroll-mt-24 natal:scroll-mt-36 px-5 pb-24 lg:pb-32"
         >
+          <Festao className="-mx-5 mb-10 -mt-6 lg:-mt-10" />
           <div className="relative mx-auto max-w-6xl">
             <SectionHead
               kicker="Planos e valores"
@@ -798,7 +793,8 @@ export default function Home() {
               text="Três modalidades, todas online e com material incluso."
             />
 
-            <article className="reveal frame mt-14 rounded-[2.5rem] border border-lilac bg-white p-6 sm:p-10 lg:p-12">
+            <article className="reveal frame relative mt-14 rounded-[2.5rem] border border-lilac bg-white p-6 sm:p-10 lg:p-12 natal:mt-20">
+              <Laco className="absolute -top-9 left-1/2 z-10 hidden w-20 -translate-x-1/2 natal:block" />
               <div className="relative flex flex-col gap-10 lg:flex-row lg:gap-14">
                 <div className="lg:w-[38%]">
                   <span className="inline-flex rounded-full bg-lavender px-4 py-1.5 text-xs font-bold tracking-[0.16em] text-purple-ink uppercase">
@@ -869,10 +865,11 @@ export default function Home() {
               </div>
             </article>
 
-            <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <div className="mt-6 grid gap-6 md:grid-cols-2 natal:mt-14 natal:gap-y-14">
               {groupPlans.map((plan) => (
                 <div key={plan.title} className="flex flex-col gap-4">
                   <article className="reveal frame relative flex flex-1 flex-col rounded-[2.5rem] border border-lilac bg-white p-6 sm:p-10">
+                    <Laco className="absolute -top-9 left-1/2 z-10 hidden w-20 -translate-x-1/2 natal:block" />
                     {plan.isNew && (
                       <span className="absolute -top-3 right-8 z-10 rounded-full bg-plum px-3 py-1 text-[0.6875rem] font-bold tracking-[0.16em] text-cream uppercase">
                         Novo
@@ -1004,13 +1001,7 @@ export default function Home() {
                       {faq.question}
                     </span>
                   </AccordionTrigger>
-                  <AccordionContent
-                    className={`pr-8 pb-6 pl-9 text-base leading-relaxed ${
-                      faq.pendente
-                        ? "rounded-xl bg-amber-100 py-3 font-semibold text-amber-900"
-                        : "text-plum-soft"
-                    }`}
-                  >
+                  <AccordionContent className="pr-8 pb-6 pl-9 text-base leading-relaxed text-plum-soft">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

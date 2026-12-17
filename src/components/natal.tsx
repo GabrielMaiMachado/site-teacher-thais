@@ -243,6 +243,62 @@ export function BolasDeNatal({ className = "" }: { className?: string }) {
   );
 }
 
+/** Laço de presente, para os cartões de planos. */
+export function Laco({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 80 50"
+      aria-hidden="true"
+      className={`pointer-events-none drop-shadow-[0_6px_8px_rgb(81_54_109/0.25)] ${className}`}
+    >
+      {/* pontas */}
+      <path d="M37 26 26 47l5.5-2.5L35 49l6-22Z" className="fill-purple-ink" />
+      <path d="M43 26 54 47l-5.5-2.5L45 49l-6-22Z" className="fill-purple-ink" />
+      {/* alças */}
+      <path d="M40 24C31 5 6 3 8 18c2 12 22 11 32 6Z" className="fill-purple" />
+      <path d="M40 24c9-19 34-21 32-6-2 12-22 11-32 6Z" className="fill-purple" />
+      <path d="M37 22C30 11 15 9 14 17c0 6 12 7 23 5Z" className="fill-lilac-deep" />
+      <path d="M43 22c7-11 22-13 23-5 0 6-12 7-23 5Z" className="fill-lilac-deep" />
+      {/* nó */}
+      <ellipse cx="40" cy="24" rx="6.5" ry="5.5" className="fill-gold" />
+      <ellipse cx="38" cy="22.5" rx="2" ry="1.4" className="fill-white/60" />
+    </svg>
+  );
+}
+
+const coresFestao = ["bg-gold", "bg-ice-deep", "bg-purple", "bg-lilac-deep"];
+
+/** Festão pendurado no topo da seção de planos, com bolinhas balançando. */
+export function Festao({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none hidden h-[4.5rem] justify-center overflow-hidden natal:flex ${className}`}
+    >
+      {Array.from({ length: 14 }, (_, i) => (
+        <div key={i} className="relative h-[4.5rem] w-40 shrink-0">
+          <svg viewBox="0 0 160 30" className="absolute inset-x-0 top-2 h-[30px] w-40 overflow-visible">
+            <path d="M0 4Q80 44 160 4" className="fill-none stroke-lilac-deep" strokeWidth="8" strokeLinecap="round" />
+            <path d="M0 4Q80 44 160 4" className="fill-none stroke-purple" strokeWidth="8" strokeDasharray="1.5 6" />
+            <path d="M0 4Q80 44 160 4" className="fill-none stroke-gold" strokeWidth="2.5" strokeDasharray="0.1 11" strokeLinecap="round" />
+          </svg>
+          <div
+            className="bola absolute top-[30px] left-1/2 -ml-2.5 flex flex-col items-center"
+            style={{ animationDelay: `${-(i % 5) * 0.7}s` }}
+          >
+            <span className="h-3 w-px bg-plum/40" />
+            <span className="h-1 w-2 rounded-t-sm bg-gold/90" />
+            <span className={`relative size-5 rounded-full ${coresFestao[i % coresFestao.length]} shadow-[inset_-3px_-4px_6px_rgb(0_0_0/0.18)]`}>
+              <span className="absolute top-[22%] left-[24%] size-[28%] rounded-full bg-white/60" />
+            </span>
+          </div>
+          <Laco className="absolute top-0 -left-5 w-10" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /** Mensagem de fim de ano no rodapé. */
 export function FelizNatal() {
   return (
