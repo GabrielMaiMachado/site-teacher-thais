@@ -161,6 +161,56 @@ export function PiscaPisca() {
   );
 }
 
+const coresLuzes = [
+  "bg-gold text-gold",
+  "bg-ice-deep text-ice-deep",
+  "bg-lilac-deep text-lilac-deep",
+  "bg-purple text-purple",
+];
+
+/** Posições das luzes na moldura em arco da foto, em sentido horário. */
+const luzesFoto: { left: string; top: string }[] = (() => {
+  const R = "2.75rem"; // raio dos cantos de baixo da moldura
+  const pontos: { left: string; top: string }[] = [];
+  // arco de cima: meia-volta da esquerda para a direita
+  for (let i = 0; i <= 12; i++) {
+    const angulo = Math.PI - (i * Math.PI) / 12;
+    pontos.push({
+      left: `${(50 + 50 * Math.cos(angulo)).toFixed(2)}%`,
+      top: `calc(50cqw * ${(1 - Math.sin(angulo)).toFixed(4)})`,
+    });
+  }
+  const lado = (t: number) => `calc(50cqw + (100% - 50cqw - ${R}) * ${t})`;
+  const canto = `calc(100% - ${R} * 0.2929)`; // 1 - cos(45°)
+  for (let t = 1; t <= 5; t++) pontos.push({ left: "100%", top: lado(t / 5) });
+  pontos.push({ left: canto, top: canto });
+  for (let u = 0; u <= 4; u++) {
+    pontos.push({ left: `calc(100% - ${R} - (100% - 2 * ${R}) * ${u / 4})`, top: "100%" });
+  }
+  pontos.push({ left: `calc(${R} * 0.2929)`, top: canto });
+  for (let t = 5; t >= 1; t--) pontos.push({ left: "0%", top: lado(t / 5) });
+  return pontos;
+})();
+
+/** Luzinhas em volta da foto: duas luzes fortes dão a volta, em lados opostos. */
+export function LuzesFoto() {
+  const total = luzesFoto.length;
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -inset-3 @container hidden natal:block"
+    >
+      {luzesFoto.map((ponto, i) => (
+        <span
+          key={i}
+          className={`luz-foto absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-3.5 ${coresLuzes[i % coresLuzes.length]}`}
+          style={{ ...ponto, animationDelay: `${((((i * 2) / total) % 1) * 3 - 3).toFixed(2)}s` }}
+        />
+      ))}
+    </div>
+  );
+}
+
 const bolas = [
   { fio: "h-10", tamanho: "size-7", cor: "bg-gold", atraso: "0s" },
   { fio: "h-16", tamanho: "size-9", cor: "bg-ice-deep", atraso: "-1.2s" },

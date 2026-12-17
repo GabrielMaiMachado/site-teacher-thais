@@ -289,6 +289,41 @@
   }
 }
 
+/* Uma luz acende forte e vai apagando: em sequência, parece girar em volta da foto */
+@keyframes luz-foto {
+  0% {
+    opacity: 1;
+    scale: 1.25;
+    box-shadow: 0 0 14px 4px currentColor;
+  }
+  35%,
+  100% {
+    opacity: 0.7;
+    scale: 0.9;
+    box-shadow: 0 0 4px 0 currentColor;
+  }
+}
+
+.luz-foto {
+  box-shadow: 0 0 6px 1px currentColor;
+}
+
+/* Faixa de diferenciais deslizando sem parar (duas cópias: anda metade e recomeça) */
+@keyframes faixa {
+  to {
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faixa-trilho {
+    animation: faixa 60s linear infinite;
+  }
+  .faixa:hover .faixa-trilho {
+    animation-play-state: paused;
+  }
+}
+
 @keyframes bola {
   0%,
   100% {
@@ -306,6 +341,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .lampada {
     animation: lampada 1.8s ease-in-out infinite;
+  }
+  .luz-foto {
+    animation: luz-foto 3s linear infinite;
   }
   .bola {
     animation: bola 4s ease-in-out infinite;

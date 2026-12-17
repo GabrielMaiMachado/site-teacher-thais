@@ -28,6 +28,7 @@ import {
   BolasDeNatal,
   FaixaNatal,
   FelizNatal,
+  LuzesFoto,
   Neve,
   PiscaPisca,
 } from "@/components/natal";
@@ -339,6 +340,18 @@ function WhatsappIcon({ className = "" }: { className?: string }) {
   );
 }
 
+function EstrelaFaixa({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={`size-3 shrink-0 fill-purple natal:fill-gold ${className}`}
+    >
+      <path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12 6.6-.6 11.4-5.4 12-12Z" />
+    </svg>
+  );
+}
+
 function SectionHead({
   kicker,
   title,
@@ -538,22 +551,39 @@ export default function Home() {
           </div>
         </section>
 
-        <div className="border-y border-lilac/70 bg-lavender/50 px-5 py-5">
+        <div className="faixa overflow-hidden border-y [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] border-lilac/70 bg-lavender/50 py-5 font-serif text-lg italic sm:text-xl">
+          {/* Deslizando (padrão) */}
+          <div className="flex w-max motion-reduce:hidden faixa-trilho">
+            {[0, 1].map((copia) => (
+              <ul
+                key={copia}
+                aria-label={copia === 0 ? "Diferenciais" : undefined}
+                aria-hidden={copia === 1 ? true : undefined}
+                className="flex shrink-0 items-center"
+              >
+                {[...advantages, ...advantages, ...advantages].map(
+                  (advantage, index) => (
+                    <li
+                      key={index}
+                      aria-hidden={copia === 0 && index >= advantages.length ? true : undefined}
+                      className="flex items-center gap-8 pr-8 whitespace-nowrap"
+                    >
+                      {advantage}
+                      <EstrelaFaixa />
+                    </li>
+                  ),
+                )}
+              </ul>
+            ))}
+          </div>
+          {/* Parada, para quem pediu menos movimento no aparelho */}
           <ul
             aria-label="Diferenciais"
-            className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 font-serif text-lg italic sm:text-xl"
+            className="mx-auto hidden max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 motion-reduce:flex"
           >
             {advantages.map((advantage, index) => (
               <li key={advantage} className="flex items-center gap-8">
-                {index > 0 && (
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="size-3 fill-purple natal:fill-gold max-sm:hidden"
-                  >
-                    <path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12 6.6-.6 11.4-5.4 12-12Z" />
-                  </svg>
-                )}
+                {index > 0 && <EstrelaFaixa className="max-sm:hidden" />}
                 {advantage}
               </li>
             ))}
@@ -584,6 +614,7 @@ export default function Home() {
                   className="object-cover object-[center_30%]"
                 />
               </div>
+              <LuzesFoto />
               <Sparkle className="-top-4 -right-2 size-7 text-purple" />
             </div>
 
