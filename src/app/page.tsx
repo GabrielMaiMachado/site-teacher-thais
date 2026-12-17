@@ -252,16 +252,14 @@ const faqs: { question: string; answer: ReactNode }[] = [
     question: "Preciso fazer o teste de nivelamento?",
     answer: (
       <>
-        Para as turmas, sim: é com ele que as pessoas são agrupadas por nível.
-        Para aulas individuais ou em dupla, o teste é opcional (o seu nível
-        também é avaliado na primeira aula), mas qualquer pessoa pode fazer o{" "}
+        Sim, todo mundo faz, em qualquer modalidade: é só depois do{" "}
         <Link
           href={NIVELAMENTO_URL}
           className="font-semibold text-purple-ink underline underline-offset-4"
         >
           teste de nivelamento
         </Link>{" "}
-        para já chegar sabendo o seu nível.
+        que a Teacher Thaís agenda o horário da sua aula experimental.
       </>
     ),
   },
@@ -279,7 +277,14 @@ const faqs: { question: string; answer: ReactNode }[] = [
     question: "Como faço para começar?",
     answer: (
       <>
-        É só mandar uma mensagem no{" "}
+        O primeiro passo é fazer o{" "}
+        <Link
+          href={NIVELAMENTO_URL}
+          className="font-semibold text-purple-ink underline underline-offset-4"
+        >
+          teste de nivelamento
+        </Link>{" "}
+        e enviar o resultado pelo{" "}
         <a
           href={WHATSAPP_URL}
           target="_blank"
@@ -287,9 +292,9 @@ const faqs: { question: string; answer: ReactNode }[] = [
           className="font-semibold text-purple-ink underline underline-offset-4"
         >
           WhatsApp
-        </a>{" "}
-        contando o seu objetivo e a modalidade que te interessa. Se quiser, faça
-        antes o teste de nivelamento e envie o resultado junto.
+        </a>
+        . Depois disso, a Teacher Thaís agenda com você o horário da aula
+        experimental.
       </>
     ),
   },

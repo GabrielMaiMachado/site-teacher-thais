@@ -56,7 +56,7 @@ export function rotuloTipoTurma(valor: string) {
 
 /** Só quem pode entrar numa turma precisa dizer o tipo de turma que prefere. */
 export function precisaTipoTurma(plano: string) {
-  return plano === "turma" || plano === "nao-sei";
+  return plano === "turma";
 }
 
 export function planoValido(valor: string | null): valor is Plano {

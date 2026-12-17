@@ -142,10 +142,10 @@ export function Resultado({
           </h2>
           <p className="mt-3 leading-relaxed text-plum-soft">
             A Teacher Thaís lê sua escrita e confirma seu nível em até 48h.
-            Depois, vocês fazem uma conversa rápida de 10 minutos pelo Meet
-            {precisaTipoTurma(envio.perfil.plano)
-              ? ". Se for turma, ela abre quando tiver 3 ou 4 pessoas do seu nível com horário em comum."
-              : " para combinar o formato e os horários das suas aulas."}
+            Depois, ela te chama para agendar o horário da sua aula
+            experimental.
+            {precisaTipoTurma(envio.perfil.plano) &&
+              " Se for turma, ela abre quando tiver 3 ou 4 pessoas do seu nível com horário em comum."}
           </p>
         </div>
 
