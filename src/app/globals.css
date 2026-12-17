@@ -3,13 +3,15 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* Decoração de fim de ano: ligada pelo atributo data-natal (ver components/natal.tsx) */
+@custom-variant natal (&:where([data-natal], [data-natal] *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-fraunces);
-  --font-heading: var(--font-fraunces);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-playfair);
+  --font-heading: var(--font-playfair);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -34,38 +36,45 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* Paleta original da marca Learn with Teacher Thaís */
-  --color-cream: #fbeff3;
-  --color-cream-soft: #fff8fa;
-  --color-petal: #f7cbd7;
-  --color-blush: #f0a1b8;
-  --color-blush-deep: #e8a7ba;
-  --color-rose: #c96d8a;
-  --color-rose-deep: #bf5d7d;
-  --color-cocoa: #4a3039;
-  --color-cocoa-soft: #6b4653;
-  --color-cocoa-deep: #2b2025;
+  /* Paleta oficial (a mesma das publicações do Instagram) */
+  --color-cream: #faf7f2;
+  --color-lavender: #eae0f3;
+  --color-lilac: #c8b1df;
+  --color-purple: #9871b9;
+  --color-plum: #51366d;
+
+  /* Variações para legibilidade: texto pequeno e roxo médio precisam de mais contraste */
+  --color-lilac-deep: #b89ad6;
+  --color-purple-ink: #74519a;
+  --color-plum-soft: #6b5a80;
+  --color-plum-deep: #35234a;
+
+  /* Só para a decoração de fim de ano */
+  --color-gold: #d4b26a;
+  --color-ice: #9cc8ec;
+  --color-ice-deep: #6fa8dc;
+  --color-ice-soft: #cfe5f7;
 }
 
 :root {
-  --background: #fff8fa;
-  --foreground: #4a3039;
+  --background: #faf7f2;
+  --foreground: #51366d;
   --card: #ffffff;
-  --card-foreground: #4a3039;
+  --card-foreground: #51366d;
   --popover: #ffffff;
-  --popover-foreground: #4a3039;
-  --primary: #f0a1b8;
-  --primary-foreground: #4a3039;
-  --secondary: #fbeff3;
-  --secondary-foreground: #4a3039;
-  --muted: #fbeff3;
-  --muted-foreground: #6b4653;
-  --accent: #f7cbd7;
-  --accent-foreground: #4a3039;
+  --popover-foreground: #51366d;
+  --primary: #51366d;
+  --primary-foreground: #faf7f2;
+  --secondary: #eae0f3;
+  --secondary-foreground: #51366d;
+  --muted: #eae0f3;
+  --muted-foreground: #6b5a80;
+  --accent: #eae0f3;
+  --accent-foreground: #51366d;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: rgb(74 48 57 / 0.12);
-  --input: rgb(74 48 57 / 0.12);
-  --ring: #c96d8a;
+  --border: rgb(81 54 109 / 0.14);
+  --input: rgb(81 54 109 / 0.14);
+  --ring: #9871b9;
   --radius: 1rem;
 }
 
@@ -78,107 +87,94 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground;
-    background:
-      radial-gradient(circle at 8% 2%, rgb(232 167 186 / 0.18), transparent 24rem),
-      linear-gradient(180deg, var(--color-cream-soft), var(--color-cream));
+    @apply bg-cream text-plum;
     line-height: 1.6;
   }
   h1,
   h2,
   h3 {
-    @apply font-serif;
+    @apply font-serif font-medium;
     text-wrap: balance;
   }
+  h1 em,
+  h2 em,
+  h3 em {
+    @apply font-normal text-purple-ink italic;
+  }
   ::selection {
-    background: var(--color-petal);
-    color: var(--color-cocoa);
-  }
-}
-
-@layer components {
-  .cta {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-blush px-7 py-4 text-center text-[0.8125rem] leading-tight font-extrabold tracking-[0.14em] text-cocoa uppercase transition duration-300 ease-out;
-    box-shadow: 0 10px 30px -12px rgb(201 109 138 / 0.7);
-  }
-  .cta:hover {
-    @apply -translate-y-0.5 bg-blush-deep;
-    box-shadow: 0 20px 40px -14px rgb(201 109 138 / 0.8);
-  }
-  .cta:focus-visible {
-    @apply outline-2 outline-offset-2 outline-rose-deep;
+    background: var(--color-lavender);
+    color: var(--color-plum);
   }
 
-  .kicker {
-    @apply inline-flex items-center gap-3 text-xs font-bold tracking-[0.18em] text-rose-deep uppercase;
-  }
-  .kicker::before {
-    content: "";
-    @apply h-px w-8 bg-current;
-  }
-}
-
-@layer base {
-  /* Grão sutil de papel sobre a página inteira */
+  /* Grão sutil de papel, como nas artes do Instagram */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.06;
+    opacity: 0.04;
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  h1 em,
-  h2 em,
-  h3 em {
-    @apply text-rose-deep italic;
   }
 }
 
 @layer components {
-  .cta-glow {
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.25) inset,
-      0 0 34px rgb(240 161 184 / 0.55),
-      0 14px 34px -12px rgb(240 161 184 / 0.8);
+  .cta {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-plum px-7 py-4 text-center text-[0.8125rem] leading-tight font-bold tracking-[0.12em] text-cream uppercase transition duration-300 ease-out;
+    box-shadow: 0 12px 28px -14px rgb(81 54 109 / 0.65);
   }
-  .cta-glow:hover {
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.35) inset,
-      0 0 52px rgb(240 161 184 / 0.75),
-      0 22px 44px -14px rgb(240 161 184 / 0.9);
+  .cta:hover {
+    @apply -translate-y-0.5 bg-plum-deep;
+    box-shadow: 0 18px 36px -16px rgb(81 54 109 / 0.75);
+  }
+  .cta:focus-visible {
+    @apply outline-2 outline-offset-2 outline-purple;
+  }
+  /* Botão claro, para usar sobre fundo roxo escuro */
+  .cta-light {
+    @apply bg-lavender text-plum;
+    box-shadow: 0 12px 30px -14px rgb(0 0 0 / 0.5);
+  }
+  .cta-light:hover {
+    @apply bg-white;
   }
 
-  /* Relevo no hover: usa `translate` para não brigar com a animação .reveal (transform) */
+  .cta-outline {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-plum/30 px-7 py-4 text-center text-[0.8125rem] leading-tight font-bold tracking-[0.12em] uppercase transition duration-300 hover:border-purple hover:bg-lavender/60;
+  }
+
+  .kicker {
+    @apply inline-flex items-center gap-3 text-xs font-bold tracking-[0.2em] text-purple-ink uppercase;
+  }
+  .kicker::before {
+    content: "";
+    @apply h-px w-8 bg-lilac-deep;
+  }
+
+  /* Moldura fina dupla, como nos cards das publicações */
+  .frame {
+    @apply relative;
+  }
+  .frame::after {
+    content: "";
+    @apply pointer-events-none absolute inset-2 rounded-[inherit] border border-lilac/70;
+  }
+
   .lift {
     transition:
-      translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.45s ease,
-      border-color 0.45s ease;
+      translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.4s ease,
+      border-color 0.4s ease;
   }
   .lift:hover {
-    translate: 0 -6px;
-    box-shadow:
-      0 8px 30px rgb(255 209 220 / 0.4),
-      0 26px 60px -26px rgb(201 109 138 / 0.5);
-  }
-
-  .dots {
-    background-image: radial-gradient(rgb(201 109 138 / 0.22) 1px, transparent 1px);
-    background-size: 22px 22px;
-    mask-image: radial-gradient(ellipse at center, black, transparent 72%);
+    translate: 0 -4px;
+    box-shadow: 0 24px 50px -30px rgb(81 54 109 / 0.45);
   }
 
   .outline-numeral {
     color: transparent;
-    -webkit-text-stroke: 1.5px var(--color-rose);
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
+    -webkit-text-stroke: 1.25px var(--color-purple);
   }
 
   /* Teste de nivelamento */
@@ -188,37 +184,34 @@
     transform: none;
     box-shadow: none;
   }
-  .cta-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cocoa/25 px-7 py-4 text-center text-[0.8125rem] leading-tight font-extrabold tracking-[0.14em] uppercase transition duration-300 hover:border-blush hover:bg-[#fff0f3];
-  }
   .cta-outline:focus-visible,
   .opcao:focus-visible,
   .campo:focus-visible,
   .horario:focus-visible,
   .escolha:has(input:focus-visible) {
-    @apply outline-2 outline-offset-2 outline-rose-deep;
+    @apply outline-2 outline-offset-2 outline-purple;
   }
   .opcao {
-    @apply flex w-full items-center gap-4 rounded-2xl border border-cocoa/15 bg-white px-5 py-4 text-left text-base transition-colors duration-200 hover:border-blush;
+    @apply flex w-full items-center gap-4 rounded-2xl border border-plum/15 bg-white px-5 py-4 text-left text-base transition-colors duration-200 hover:border-lilac-deep;
   }
   .opcao[aria-pressed="true"] {
-    @apply border-rose-deep bg-[#fff0f3] shadow-[inset_0_0_0_1px_var(--color-rose-deep)];
+    @apply border-purple bg-lavender/60 shadow-[inset_0_0_0_1px_var(--color-purple)];
   }
   .campo {
-    @apply w-full rounded-2xl border border-cocoa/15 bg-white px-4 py-3 text-base text-cocoa transition-colors placeholder:text-cocoa-soft/50 hover:border-blush;
+    @apply w-full rounded-2xl border border-plum/15 bg-white px-4 py-3 text-base text-plum transition-colors placeholder:text-plum-soft/50 hover:border-lilac-deep;
   }
   .campo[aria-invalid="true"] {
-    @apply border-rose-deep;
+    @apply border-purple-ink;
   }
   .escolha {
-    @apply flex cursor-pointer items-center gap-3 rounded-2xl border border-cocoa/15 bg-white px-4 py-3 text-[0.9375rem] transition-colors hover:border-blush has-checked:border-rose-deep has-checked:bg-[#fff0f3];
+    @apply flex cursor-pointer items-center gap-3 rounded-2xl border border-plum/15 bg-white px-4 py-3 text-[0.9375rem] transition-colors hover:border-lilac-deep has-checked:border-purple has-checked:bg-lavender/60;
   }
   .horario {
-    @apply h-10 w-full rounded-xl border border-cocoa/15 bg-white transition-colors hover:border-blush aria-pressed:border-rose-deep aria-pressed:bg-rose-deep;
+    @apply h-10 w-full rounded-xl border border-plum/15 bg-white transition-colors hover:border-lilac-deep aria-pressed:border-purple-ink aria-pressed:bg-purple-ink;
   }
 
   .onda i {
-    @apply block h-1.5 w-[3px] rounded-full bg-rose-deep;
+    @apply block h-1.5 w-[3px] rounded-full bg-purple-ink;
   }
 }
 
@@ -246,54 +239,89 @@
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @keyframes twinkle {
   0%,
   100% {
-    opacity: 0.35;
-    scale: 0.8;
-    rotate: 0deg;
+    opacity: 0.4;
+    scale: 0.85;
   }
   50% {
     opacity: 1;
-    scale: 1.1;
-    rotate: 20deg;
-  }
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -10px;
-  }
-}
-
-@keyframes spin-slow {
-  to {
-    rotate: 360deg;
+    scale: 1;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .marquee-track {
-    animation: marquee 32s linear infinite;
-  }
   .sparkle {
-    animation: twinkle 4.5s ease-in-out infinite;
+    animation: twinkle 5s ease-in-out infinite;
   }
-  .drift {
-    animation: drift 6s ease-in-out infinite;
+}
+
+@keyframes neve {
+  from {
+    top: -2rem;
+    translate: 0 0;
+    rotate: 0deg;
   }
-  .spin-slow {
-    animation: spin-slow 18s linear infinite;
+  to {
+    top: 100%;
+    translate: 3rem 0;
+    rotate: 200deg;
+  }
+}
+
+.neve > span {
+  position: absolute;
+  top: -2rem;
+  opacity: 0.85;
+  animation: neve linear infinite;
+}
+
+@keyframes lampada {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 3px currentColor);
+  }
+  50% {
+    opacity: 0.45;
+    filter: none;
+  }
+}
+
+@keyframes bola {
+  0%,
+  100% {
+    rotate: -5deg;
+  }
+  50% {
+    rotate: 5deg;
+  }
+}
+
+.bola {
+  transform-origin: top center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lampada {
+    animation: lampada 1.8s ease-in-out infinite;
+  }
+  .bola {
+    animation: bola 4s ease-in-out infinite;
+  }
+}
+
+/* No celular, menos flocos para não atrapalhar a leitura */
+@media (max-width: 639px) {
+  .neve > span:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neve {
+    display: none !important;
   }
 }
 
@@ -301,7 +329,7 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(1.5rem);
+    transform: translateY(1.25rem);
   }
   to {
     opacity: 1;
@@ -314,7 +342,7 @@
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry 0% entry 35%;
     }
   }
 }

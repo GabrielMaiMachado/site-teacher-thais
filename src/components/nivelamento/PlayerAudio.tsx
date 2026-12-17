@@ -141,7 +141,7 @@ export function PlayerAudio({
                 ? "Reproduções esgotadas"
                 : "Tocar o áudio"
           }
-          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-blush text-cocoa shadow-[0_10px_30px_-12px_rgb(201_109_138/0.7)] transition duration-300 hover:bg-blush-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-deep disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
+          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-lilac text-plum shadow-[0_10px_30px_-12px_rgb(81_54_109/0.5)] transition duration-300 hover:bg-lilac-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-ink disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
         >
           <Play className="ml-1 size-7 fill-current" strokeWidth={2} aria-hidden="true" />
         </button>
@@ -161,20 +161,20 @@ export function PlayerAudio({
             {Array.from({ length: MAX_REPRODUCOES }, (_, i) => (
               <span
                 key={i}
-                className={`size-2.5 rounded-full border-[1.5px] border-rose-deep ${
-                  i < reproducoes ? "bg-rose-deep" : ""
+                className={`size-2.5 rounded-full border-[1.5px] border-purple-ink ${
+                  i < reproducoes ? "bg-purple-ink" : ""
                 }`}
               />
             ))}
           </div>
-          <span className="text-sm text-cocoa-soft" aria-live="polite">
+          <span className="text-sm text-plum-soft" aria-live="polite">
             {restantes} de {MAX_REPRODUCOES} reproduções restantes
           </span>
         </div>
       </div>
 
       {aviso === "toque" && restantes > 0 && (
-        <p role="status" className="rounded-2xl bg-cream px-4 py-3 text-sm text-cocoa">
+        <p role="status" className="rounded-2xl bg-lavender px-4 py-3 text-sm text-plum">
           Toque no botão para ouvir.
         </p>
       )}
@@ -191,7 +191,7 @@ export function PlayerAudio({
           <button
             type="button"
             onClick={tentarDeNovo}
-            className="inline-flex items-center gap-1.5 font-bold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-rose-deep"
+            className="inline-flex items-center gap-1.5 font-bold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-purple-ink"
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
             Tentar novamente

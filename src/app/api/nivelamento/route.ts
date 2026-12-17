@@ -6,6 +6,7 @@ import {
   JA_ESTUDOU,
   OBJETIVOS,
   PLANOS,
+  precisaTipoTurma,
   rotuloPlano,
   rotuloTipoTurma,
   TIPOS_TURMA,
@@ -90,8 +91,12 @@ function validar(corpo: Partial<EnvioNivelamento>) {
   const fuso = formatoAntigo ? "" : texto(perfil.fuso ?? "", 60);
   const email = texto(perfil.email ?? "", 160);
   const genero = umDe(perfil.genero, GENEROS);
-  const tipoTurma = umDe(perfil.tipoTurma, TIPOS_TURMA.map((t) => t.valor));
   const plano = umDe(perfil.plano, PLANOS.map((p) => p.valor));
+  // Aula individual ou em dupla não tem tipo de turma: vai em branco para a planilha.
+  const tipoTurma = umDe(perfil.tipoTurma, [
+    ...TIPOS_TURMA.map((t) => t.valor),
+    ...(plano && !precisaTipoTurma(plano) ? [""] : []),
+  ]);
   const objetivo = umDe(perfil.objetivo || "", ["", ...OBJETIVOS]);
   const jaEstudou = umDe(perfil.jaEstudou || "", ["", ...JA_ESTUDOU]);
   const horarios =

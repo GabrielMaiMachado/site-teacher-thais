@@ -54,6 +54,11 @@ export function rotuloTipoTurma(valor: string) {
   return TIPOS_TURMA.find((tipo) => tipo.valor === valor)?.planilha ?? valor;
 }
 
+/** Só quem pode entrar numa turma precisa dizer o tipo de turma que prefere. */
+export function precisaTipoTurma(plano: string) {
+  return plano === "turma" || plano === "nao-sei";
+}
+
 export function planoValido(valor: string | null): valor is Plano {
   return PLANOS.some((plano) => plano.valor === valor);
 }

@@ -42,10 +42,10 @@ export function Intro({
         kicker="Teste de nivelamento"
         titulo={
           <>
-            Descubra seu nível e encontre <em>sua turma.</em>
+            Descubra seu <em>nível de inglês.</em>
           </>
         }
-        texto="As turmas têm até 4 pessoas do mesmo nível. Este teste leva cerca de 30 minutos e ajuda a te colocar com quem está no mesmo momento que você."
+        texto="Aberto para qualquer pessoa: quem pensa em aulas individuais, em dupla ou em turma. Leva cerca de 30 minutos e ajuda a Teacher Thaís a entender o seu momento com o inglês."
       />
 
       <ol className="grid gap-3 sm:grid-cols-2">
@@ -55,31 +55,31 @@ export function Intro({
             className="rounded-[1.75rem] border bg-white/80 p-6 backdrop-blur-sm"
           >
             <div className="flex items-center justify-between">
-              <span className="flex size-10 items-center justify-center rounded-full bg-cream text-rose-deep">
+              <span className="flex size-10 items-center justify-center rounded-full bg-lavender text-purple-ink">
                 <Icone className="size-[1.125rem]" strokeWidth={1.8} aria-hidden="true" />
               </span>
-              <span className="text-xs font-bold tracking-widest text-rose-deep">
+              <span className="text-xs font-bold tracking-widest text-purple-ink">
                 {indice === 0 ? "sem tempo" : tempo}
               </span>
             </div>
             <h2 className="mt-5 text-xl tracking-tight">{titulo}</h2>
-            <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-cocoa-soft">
+            <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-plum-soft">
               {texto}
             </p>
           </li>
         ))}
       </ol>
 
-      <div className="border-l-2 border-blush pl-6">
+      <div className="border-l-2 border-lilac pl-6">
         <p className="font-serif text-xl leading-snug">
           Um pedido com carinho:{" "}
-          <span className="text-rose-deep italic">
+          <span className="text-purple-ink italic">
             não use tradutor nem dicionário.
           </span>
         </p>
-        <p className="mt-3 leading-relaxed text-cocoa-soft">
-          Não tem problema errar. Se o resultado ficar acima do seu nível, você
-          cai numa turma que não te ajuda. Separe um lugar tranquilo e, se puder,
+        <p className="mt-3 leading-relaxed text-plum-soft">
+          Não tem problema errar. Se o resultado ficar acima do seu nível, as
+          aulas começam num ponto que não te ajuda. Separe um lugar tranquilo e, se puder,
           use fones de ouvido. Cada etapa tem um tempo e o relógio não pausa.
         </p>
       </div>

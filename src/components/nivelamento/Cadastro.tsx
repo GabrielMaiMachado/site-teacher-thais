@@ -12,6 +12,7 @@ import {
   PLANOS,
   TIPOS_TURMA,
   TURNOS,
+  precisaTipoTurma,
 } from "@/lib/nivelamento/opcoes";
 import {
   BRASIL,
@@ -47,7 +48,7 @@ function validar(perfil: Perfil) {
     erros.email = "Confira o e-mail ou deixe em branco.";
   }
   if (!perfil.genero) erros.genero = "Escolha uma opção.";
-  if (!perfil.tipoTurma) {
+  if (precisaTipoTurma(perfil.plano) && !perfil.tipoTurma) {
     erros.tipoTurma = "Escolha o tipo de turma.";
   } else if (conflitoDeGenero(perfil)) {
     erros.tipoTurma =
@@ -80,7 +81,7 @@ function Rotulo({
     <span className="text-[0.9375rem] font-semibold">
       {children}
       {opcional && (
-        <span className="font-normal text-cocoa-soft"> (opcional)</span>
+        <span className="font-normal text-plum-soft"> (opcional)</span>
       )}
     </span>
   );
@@ -89,7 +90,7 @@ function Rotulo({
 function Erro({ id, children }: { id: string; children?: string }) {
   if (!children) return null;
   return (
-    <p id={id} className="text-sm font-medium text-rose-deep">
+    <p id={id} className="text-sm font-medium text-purple-ink">
       {children}
     </p>
   );
@@ -152,7 +153,7 @@ function CampoWhatsapp({
             <div className="relative w-24 shrink-0">
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-cocoa-soft"
+                className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-plum-soft"
               >
                 +
               </span>
@@ -192,7 +193,7 @@ function CampoWhatsapp({
       {erro ? (
         <Erro id="erro-whatsapp">{erro}</Erro>
       ) : (
-        <p id="dica-whatsapp" className="text-sm text-cocoa-soft">
+        <p id="dica-whatsapp" className="text-sm text-plum-soft">
           {pais === BRASIL
             ? "Com DDD."
             : "Pode colar o número completo, com o código do país."}
@@ -318,7 +319,7 @@ export function Cadastro({
                     type="radio"
                     name="genero"
                     data-campo={indice === 0 ? "genero" : undefined}
-                    className="size-4 accent-rose-deep"
+                    className="size-4 accent-purple-ink"
                     checked={perfil.genero === genero}
                     onChange={() => onMudar({ genero })}
                   />
@@ -328,36 +329,6 @@ export function Cadastro({
             </div>
             <Erro id="erro-genero">{erros.genero}</Erro>
           </fieldset>
-
-          <fieldset
-            className="flex flex-col gap-3"
-            aria-describedby="nota-tipo-turma"
-          >
-            <legend className="mb-3">
-              <Rotulo>Tipo de turma</Rotulo>
-            </legend>
-            <div className="grid gap-2.5">
-              {TIPOS_TURMA.map((tipo, indice) => (
-                <label key={tipo.valor} className="escolha">
-                  <input
-                    type="radio"
-                    name="tipoTurma"
-                    data-campo={indice === 0 ? "tipoTurma" : undefined}
-                    className="size-4 accent-rose-deep"
-                    checked={perfil.tipoTurma === tipo.valor}
-                    onChange={() => onMudar({ tipoTurma: tipo.valor })}
-                  />
-                  {tipo.rotulo}
-                </label>
-              ))}
-            </div>
-            <p id="nota-tipo-turma" className="text-sm text-cocoa-soft">
-              Não muda o valor. Usamos só para montar as turmas.
-            </p>
-            <div aria-live="polite">
-              <Erro id="erro-tipo-turma">{erros.tipoTurma}</Erro>
-            </div>
-          </fieldset>
         </Cartao>
 
         <Cartao className="flex flex-col gap-6">
@@ -366,7 +337,12 @@ export function Cadastro({
             <select
               className="campo"
               value={perfil.plano}
-              onChange={(e) => onMudar({ plano: e.target.value })}
+              onChange={(e) =>
+                onMudar({
+                  plano: e.target.value,
+                  ...(precisaTipoTurma(e.target.value) ? {} : { tipoTurma: "" }),
+                })
+              }
             >
               {PLANOS.map((plano) => (
                 <option key={plano.valor} value={plano.valor}>
@@ -375,6 +351,37 @@ export function Cadastro({
               ))}
             </select>
           </label>
+          {precisaTipoTurma(perfil.plano) && (
+            <fieldset
+              className="flex flex-col gap-3"
+              aria-describedby="nota-tipo-turma"
+            >
+              <legend className="mb-3">
+                <Rotulo>Tipo de turma</Rotulo>
+              </legend>
+              <div className="grid gap-2.5">
+                {TIPOS_TURMA.map((tipo, indice) => (
+                  <label key={tipo.valor} className="escolha">
+                    <input
+                      type="radio"
+                      name="tipoTurma"
+                      data-campo={indice === 0 ? "tipoTurma" : undefined}
+                      className="size-4 accent-purple-ink"
+                      checked={perfil.tipoTurma === tipo.valor}
+                      onChange={() => onMudar({ tipoTurma: tipo.valor })}
+                    />
+                    {tipo.rotulo}
+                  </label>
+                ))}
+              </div>
+              <p id="nota-tipo-turma" className="text-sm text-plum-soft">
+                Não muda o valor. Usamos só para montar as turmas.
+              </p>
+              <div aria-live="polite">
+                <Erro id="erro-tipo-turma">{erros.tipoTurma}</Erro>
+              </div>
+            </fieldset>
+          )}
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="flex flex-col gap-2">
               <Rotulo>Objetivo principal</Rotulo>
@@ -408,10 +415,10 @@ export function Cadastro({
         <Cartao className="flex flex-col gap-4">
           <div id="titulo-horarios">
             <Rotulo>Horários disponíveis</Rotulo>
-            <p className="mt-1 text-sm text-cocoa-soft">
+            <p className="mt-1 text-sm text-plum-soft">
               Marque todos os horários em que você poderia ter aula.
             </p>
-            <p className="mt-3 rounded-2xl bg-cream px-4 py-3 text-sm text-cocoa">
+            <p className="mt-3 rounded-2xl bg-lavender px-4 py-3 text-sm text-plum">
               <strong>Horários no fuso de Brasília.</strong>
               {diferencaDeFuso && <> {diferencaDeFuso}</>}
             </p>
@@ -427,7 +434,7 @@ export function Cadastro({
                   <th
                     key={dia}
                     scope="col"
-                    className="text-xs font-bold tracking-wide text-cocoa-soft"
+                    className="text-xs font-bold tracking-wide text-plum-soft"
                   >
                     {dia}
                   </th>
@@ -439,7 +446,7 @@ export function Cadastro({
                 <tr key={turno}>
                   <th
                     scope="row"
-                    className="pr-1 text-left text-xs font-bold text-cocoa-soft capitalize"
+                    className="pr-1 text-left text-xs font-bold text-plum-soft capitalize"
                   >
                     {turno}
                   </th>
@@ -470,19 +477,19 @@ export function Cadastro({
             <input
               type="checkbox"
               data-campo="consentimento"
-              className="mt-1 size-4 shrink-0 accent-rose-deep"
+              className="mt-1 size-4 shrink-0 accent-purple-ink"
               checked={perfil.consentimento}
               onChange={(e) => onMudar({ consentimento: e.target.checked })}
               aria-describedby={erros.consentimento ? "erro-consentimento" : undefined}
             />
-            Autorizo a Teacher Thaís a usar meus dados para me contatar e montar
-            turmas.
+            Autorizo a Teacher Thaís a usar meus dados para me contatar sobre as
+            aulas.
           </label>
           <Erro id="erro-consentimento">{erros.consentimento}</Erro>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="text-sm text-cocoa-soft">
+          <p className="text-sm text-plum-soft">
             A partir da próxima etapa, o tempo começa a contar.
           </p>
           <button type="submit" className="cta">

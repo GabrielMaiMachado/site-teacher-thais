@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 const TesteNivelamento = dynamic(() => import("./TesteNivelamento"), {
   ssr: false,
   loading: () => (
-    <p className="mx-auto max-w-2xl px-5 pt-14 text-cocoa-soft" role="status">
+    <p className="mx-auto max-w-2xl px-5 pt-14 text-plum-soft" role="status">
       Carregando o teste…
     </p>
   ),

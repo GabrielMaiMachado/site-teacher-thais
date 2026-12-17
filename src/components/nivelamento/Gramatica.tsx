@@ -21,7 +21,7 @@ function Enunciado({ texto }: { texto: string }) {
         <>
           <span
             aria-label="lacuna"
-            className="mx-1 inline-block w-20 border-b-2 border-rose-deep align-baseline"
+            className="mx-1 inline-block w-20 border-b-2 border-purple-ink align-baseline"
           />
           {depois}
         </>
@@ -56,11 +56,11 @@ function Questao({
     <>
       <div ref={cartao}>
         <Cartao className="flex flex-col gap-7">
-          <div className="flex items-center justify-between gap-4 text-sm text-cocoa-soft">
+          <div className="flex items-center justify-between gap-4 text-sm text-plum-soft">
             <span>
               Questão {numero} de até {TOTAL_QUESTOES}
             </span>
-            <span className="rounded-full bg-cream px-3 py-1 text-xs font-bold tracking-widest text-rose-deep">
+            <span className="rounded-full bg-lavender px-3 py-1 text-xs font-bold tracking-widest text-purple-ink">
               Bloco {bloco.nivel}
             </span>
           </div>
@@ -75,7 +75,7 @@ function Questao({
         </Cartao>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-cocoa-soft">Não dá para voltar depois de avançar.</p>
+        <p className="text-sm text-plum-soft">Não dá para voltar depois de avançar.</p>
         <button
           type="button"
           className="cta"

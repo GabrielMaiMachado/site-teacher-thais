@@ -10,6 +10,7 @@ import {
   type EnvioNivelamento,
   type StatusEnvio,
 } from "@/lib/nivelamento/estado";
+import { precisaTipoTurma } from "@/lib/nivelamento/opcoes";
 
 import { Cartao } from "./comum";
 
@@ -21,7 +22,7 @@ function StatusSalvo({
   onTentarDeNovo: () => void;
 }) {
   return (
-    <p className="flex flex-wrap items-center gap-2 text-sm text-cocoa-soft" aria-live="polite">
+    <p className="flex flex-wrap items-center gap-2 text-sm text-plum-soft" aria-live="polite">
       {status === "ok" && (
         <>
           <Check className="size-4 text-emerald-700" strokeWidth={2.5} aria-hidden="true" />
@@ -41,7 +42,7 @@ function StatusSalvo({
           <button
             type="button"
             onClick={onTentarDeNovo}
-            className="font-bold text-rose-deep underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-rose-deep"
+            className="font-bold text-purple-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-purple-ink"
           >
             Tentar agora
           </button>
@@ -96,7 +97,7 @@ export function Resultado({
         >
           {nivel.codigo} · <em>{nivel.nome}</em>
         </h1>
-        <p className="mt-6 text-lg leading-relaxed text-cocoa-soft">
+        <p className="mt-6 text-lg leading-relaxed text-plum-soft">
           {nivel.descricao}
         </p>
         <ol aria-label="Escala de níveis, do A1 ao C1" className="mt-8 grid grid-cols-5 gap-1.5">
@@ -106,10 +107,10 @@ export function Resultado({
               aria-current={i === indice ? "true" : undefined}
               className={`rounded-xl border py-3 text-center text-sm font-bold tracking-wide ${
                 i === indice
-                  ? "border-cocoa bg-cocoa text-cream-soft"
+                  ? "border-plum bg-plum text-cream"
                   : i < indice
-                    ? "border-petal bg-petal/60 text-cocoa"
-                    : "bg-white/70 text-cocoa-soft"
+                    ? "border-lavender bg-lavender/60 text-plum"
+                    : "bg-white/70 text-plum-soft"
               }`}
             >
               {n.codigo}
@@ -125,11 +126,11 @@ export function Resultado({
           { rotulo: "Escrita", valor: "—", nota: "em análise pela Thaís" },
         ].map((bloco) => (
           <div key={bloco.rotulo} className="rounded-[1.25rem] border bg-white/80 p-3.5 sm:rounded-[1.5rem] sm:p-5">
-            <span className="text-[0.625rem] font-bold tracking-widest text-rose-deep uppercase sm:text-xs">
+            <span className="text-[0.625rem] font-bold tracking-widest text-purple-ink uppercase sm:text-xs">
               {bloco.rotulo}
             </span>
             <p className="mt-2 font-serif text-2xl tracking-tight tabular-nums sm:text-3xl">{bloco.valor}</p>
-            <p className="mt-1 text-xs leading-snug text-cocoa-soft sm:text-sm">{bloco.nota}</p>
+            <p className="mt-1 text-xs leading-snug text-plum-soft sm:text-sm">{bloco.nota}</p>
           </div>
         ))}
       </div>
@@ -139,11 +140,12 @@ export function Resultado({
           <h2 className="text-2xl tracking-tight sm:text-3xl">
             Próximo <em>passo</em>
           </h2>
-          <p className="mt-3 leading-relaxed text-cocoa-soft">
+          <p className="mt-3 leading-relaxed text-plum-soft">
             A Teacher Thaís lê sua escrita e confirma seu nível em até 48h.
-            Depois, vocês fazem uma conversa rápida de 10 minutos pelo Meet. A
-            turma abre quando tiver 3 ou 4 pessoas do seu nível com horário em
-            comum.
+            Depois, vocês fazem uma conversa rápida de 10 minutos pelo Meet
+            {precisaTipoTurma(envio.perfil.plano)
+              ? ". Se for turma, ela abre quando tiver 3 ou 4 pessoas do seu nível com horário em comum."
+              : " para combinar o formato e os horários das suas aulas."}
           </p>
         </div>
 
@@ -181,7 +183,7 @@ export function Resultado({
           </a>
         </div>
         {copiado === "selecionado" && (
-          <p className="text-sm text-cocoa-soft" role="status">
+          <p className="text-sm text-plum-soft" role="status">
             Selecionamos o texto: use Ctrl+C (ou toque e segure para copiar).
           </p>
         )}
@@ -190,11 +192,11 @@ export function Resultado({
 
       <div>
         {confirmarRefazer ? (
-          <div role="alertdialog" aria-labelledby="titulo-refazer" className="rounded-[1.5rem] border border-blush bg-[#fff0f3] p-5">
+          <div role="alertdialog" aria-labelledby="titulo-refazer" className="rounded-[1.5rem] border border-lilac bg-lavender/60 p-5">
             <p id="titulo-refazer" className="font-semibold">
               Refazer o teste do começo?
             </p>
-            <p className="mt-1 text-sm text-cocoa-soft">
+            <p className="mt-1 text-sm text-plum-soft">
               Este resultado continua guardado com a Thaís. Faça de novo só se
               algo deu errado (por exemplo, outra pessoa fez no seu lugar).
             </p>
@@ -216,7 +218,7 @@ export function Resultado({
           <button
             type="button"
             onClick={() => setConfirmarRefazer(true)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-cocoa-soft underline-offset-4 hover:text-rose-deep hover:underline focus-visible:outline-2 focus-visible:outline-rose-deep"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-plum-soft underline-offset-4 hover:text-purple-ink hover:underline focus-visible:outline-2 focus-visible:outline-purple-ink"
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
             Precisa refazer o teste?

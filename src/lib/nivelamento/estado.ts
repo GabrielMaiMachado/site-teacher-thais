@@ -1,7 +1,12 @@
 // Estado do teste (salvo no localStorage) e tudo que é derivado dele.
 
 import { banco } from "./banco";
-import { HORARIOS, rotuloPlano, rotuloTipoTurma } from "./opcoes";
+import {
+  HORARIOS,
+  precisaTipoTurma,
+  rotuloPlano,
+  rotuloTipoTurma,
+} from "./opcoes";
 import {
   BRASIL,
   fusoDoNavegador,
@@ -306,7 +311,9 @@ export function mensagemWhatsapp(envio: EnvioNivelamento) {
       : []),
     `Nível preliminar: ${envio.resultado.nivelPreliminar} (${nivel?.nome ?? ""})`,
     `Plano de interesse: ${rotuloPlano(envio.perfil.plano)}`,
-    `Tipo de turma: ${rotuloTipoTurma(envio.perfil.tipoTurma)}`,
+    ...(precisaTipoTurma(envio.perfil.plano)
+      ? [`Tipo de turma: ${rotuloTipoTurma(envio.perfil.tipoTurma)}`]
+      : []),
     `Objetivo: ${envio.perfil.objetivo}`,
     `Horários: ${envio.perfil.horarios.join(", ")}`,
   ].join("\n");

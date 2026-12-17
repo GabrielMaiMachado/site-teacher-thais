@@ -22,7 +22,7 @@ export function CabecalhoEtapa({
         {titulo}
       </h1>
       {texto && (
-        <p className="mt-5 text-lg leading-relaxed text-cocoa-soft">{texto}</p>
+        <p className="mt-5 text-lg leading-relaxed text-plum-soft">{texto}</p>
       )}
     </div>
   );
@@ -71,7 +71,7 @@ export function Alternativas({
         >
           <span
             aria-hidden="true"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full border border-cocoa/20 font-serif text-sm italic"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full border border-plum/20 font-serif text-sm italic"
           >
             {"abcd"[posicao]}
           </span>

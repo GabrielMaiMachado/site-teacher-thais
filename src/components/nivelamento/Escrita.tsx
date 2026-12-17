@@ -57,7 +57,7 @@ export function Escrita({
         />
         <div
           id="info-escrita"
-          className="flex flex-wrap justify-between gap-2 text-sm text-cocoa-soft tabular-nums"
+          className="flex flex-wrap justify-between gap-2 text-sm text-plum-soft tabular-nums"
         >
           <span aria-live="polite">
             {tentativasColar
@@ -65,14 +65,14 @@ export function Escrita({
               : "Colar está desativado nesta etapa"}
           </span>
           <span>
-            <strong className="text-cocoa">{palavras}</strong>{" "}
+            <strong className="text-plum">{palavras}</strong>{" "}
             {palavras === 1 ? "palavra" : "palavras"}
           </span>
         </div>
       </Cartao>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-cocoa-soft">
+        <p className="text-sm text-plum-soft">
           Quando o tempo acabar, o texto é enviado do jeito que estiver.
         </p>
         <button type="button" className="cta" onClick={onEnviar}>

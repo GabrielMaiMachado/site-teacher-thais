@@ -54,7 +54,7 @@ export function Escuta({
         {audio.perguntas.map((pergunta, numero) => (
           <div key={pergunta.id} className="flex flex-col gap-4 border-t pt-7">
             <p id={`enunciado-${pergunta.id}`} className="font-serif text-xl leading-snug sm:text-2xl">
-              <span className="mr-2 font-sans text-xs font-bold tracking-widest text-rose-deep">
+              <span className="mr-2 font-sans text-xs font-bold tracking-widest text-purple-ink">
                 0{numero + 1}
               </span>
               {pergunta.enunciado}
@@ -71,7 +71,7 @@ export function Escuta({
       </Cartao>
 
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-cocoa-soft">
+        <p className="text-sm text-plum-soft">
           {respondeuTudo
             ? "Tudo respondido."
             : "Responda as 2 perguntas para avançar."}
